@@ -1,0 +1,25 @@
+extends ../layout
+
+block content
+  h3= "Asset Categories"
+
+  .d-flex.justify-content-end.align-items-center.mb-3
+    button.btn.btn-primary(type='button' id='addAssetBtn' title='Add Asset' data-bs-toggle="modal" data-bs-target="#exampleModal") 
+      i.bi.bi-plus-circle-fill.me-1
+
+  table#assetStockTable.table.text-center
+    thead
+      tr
+        th Category
+        th Status
+    tbody
+      each category in data
+        tr
+          td= category.name
+          td= category.status
+      else
+        tr
+          td(colspan="5") No data found.
+
+block scripts
+  script(src="/js/assets.js")

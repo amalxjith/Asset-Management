@@ -1,0 +1,23 @@
+nav.sidebar.bg-dark
+  .position-sticky
+    ul.list-group.list-group-flush
+      li.list-group-item.bg-dark.border-secondary.p-0
+        a.nav-link.px-3.py-2.d-block(
+          href="/assets"
+          class= currentPath === '/assets' ? 'text-white active' : 'text-secondary'
+        ) Asset Management
+      li.list-group-item.bg-dark.border-secondary.p-0
+        a.nav-link.px-3.py-2.d-block(
+          href="/assets/stock"
+          class= currentPath === '/assets/stock' ? 'text-white active' : 'text-secondary'
+        ) Asset Stock
+      li.list-group-item.bg-dark.border-secondary.p-0
+        a.nav-link.px-3.py-2.d-block(
+          href="/assets/categories"
+          class= currentPath === '/assets/categories' ? 'text-white active' : 'text-secondary'
+        ) Asset Category
+      li.list-group-item.bg-dark.border-secondary.p-0
+        a.nav-link.px-3.py-2.d-block(
+          href="/employees"
+          class= currentPath === '/employees' ? 'text-white active' : 'text-secondary'
+        ) Employee Management

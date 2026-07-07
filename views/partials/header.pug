@@ -1,0 +1,19 @@
+nav.navbar.navbar-expand-lg.bg-dark.sticky-top
+  .container-fluid
+    a.text-light.navbar-brand(href='#') Asset Manager
+    button.navbar-toggler(type='button' data-bs-toggle='collapse' data-bs-target='#navbarNav' aria-controls='navbarNav' aria-expanded='false' aria-label='Toggle navigation')
+      span.navbar-toggler-icon
+    #navbarNav.collapse.navbar-collapse
+      ul.navbar-nav.ms-auto
+        li.nav-item.dropdown
+          a.nav-link.text-light.dropdown-toggle(href='#' role='button' data-bs-toggle='dropdown' aria-expanded='false')
+            i.bi.bi-person-circle.fs-5
+          ul.dropdown-menu.dropdown-menu-end
+            li
+              a.dropdown-item(href='#') Profile
+            li
+              a.dropdown-item(href='#') Settings
+            li
+              hr.dropdown-divider
+            li
+              a.dropdown-item(href='#') Logout
