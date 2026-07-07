@@ -3,7 +3,7 @@ const router = express.Router();
 const employeesController = require('../controllers/employees.controller');
 
 router.get('/', employeesController.index);
-router.get('/getEmployeesData', employeesController.getEmployeesData);
-router.post('/addEmployee', employeesController.addEmployee);
-
+router.post('/saveEmployee', employeesController.saveEmployee);
+router.get("/getEmployeeDetails/:id", employeesController.getEmployeeDetails);
+router.get("/searchEmployees", employeesController.searchEmployees);
 module.exports = router;

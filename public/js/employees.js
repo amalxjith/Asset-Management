@@ -1,15 +1,34 @@
 $(document).ready(function () {
-  const table = new DataTable("#example", {
+  //initialize the DataTable
+  const table = new DataTable("#employeeTable", {
     searching: false,
     ajax: {
-      url: "/employees/getEmployeesData",
-      dataSrc: "data",
+      url: "/employees/searchEmployees",
+      dataSrc: "",
     },
     columns: [
       { data: "name" },
       { data: "email" },
-      { data: "department" },
+      { data: "employee_code" },
       { data: "designation" },
+      {
+        data: "status",
+        render: function (data) {
+          if (data === "active") {
+            return '<span class="badge rounded-pill text-bg-success">Active</span>';
+          } else {
+            return '<span class="badge rounded-pill text-bg-danger">Inactive</span>';
+          }
+        },
+      },
+      {
+        data: "id",
+        render: function (data) {
+          return `<button class="btn btn-sm btn-outline-secondary me-1 edit-employee-btn" type="button" title="Edit Employee" data-id="${data}">
+                  <i class="bi bi-pencil-fill"></i>
+                </button>`;
+        },
+      },
     ],
     layout: {
       topStart: null,
@@ -19,35 +38,61 @@ $(document).ready(function () {
     },
   });
 
+  // handle search employees
   $("#searchBtn").on("click", function () {
     const value = $("#searchInput").val();
     table.ajax
-      .url(`/employees/getEmployeesData?search=${encodeURIComponent(value)}`)
+      .url(`/employees/searchEmployees?search=${encodeURIComponent(value)}`)
       .load();
   });
 
-  $('#addEmployee').on('submit', function (e) {
+  // handle add or update employee form submission
+  $("#employeeDetails").on("submit", function (e) {
     e.preventDefault();
 
-    const formData = {
-      name: $('#name').val(),
-      email: $('#email').val(),
-      employeeId: $('#employeeId').val(),
-      designation: $('#designation').val()
+    let formData = {
+      name: $("#name").val(),
+      email: $("#email").val(),
+      employeeId: $("#employeeId").val(),
+      designation: $("#designation").val(),
     };
 
+    if ($("#employeeDetails").data("editing-id")) {
+      formData.id = $("#employeeDetails").data("editing-id");
+    }
+
     $.ajax({
-      url: '/employees/addEmployee',
-      method: 'POST',
-      contentType: 'application/json',
+      url: "/employees/saveEmployee",
+      method: "POST",
+      contentType: "application/json",
       data: JSON.stringify(formData),
       success: function (response) {
-        $('#exampleModal').modal('hide');
-        $('#addEmployee')[0].reset();
+        $("#exampleModal").modal("hide");
+        $("#employeeDetails")[0].reset();
+        location.reload();
       },
       error: function (xhr) {
-        console.error('Error:', xhr.responseJSON);
-      }
+        console.error("Error:", xhr.responseJSON);
+      },
+    });
+  });
+
+  $(document).on("click", ".edit-employee-btn", function () {
+    const id = $(this).data("id");
+
+    $.ajax({
+      url: `/employees/getEmployeeDetails/${id}`,
+      method: "GET",
+      success: function (employee) {
+        console.log(employee, "employee");
+        $("#name").val(employee.name);
+        $("#email").val(employee.email);
+        $("#employeeId").val(employee.employee_code);
+        $("#designation").val(employee.designation);
+        $("#employeeDetails").data("editing-id", id);
+        $("#detailsModalLabel").text("Update Employee Details");
+        $("#detailsModal").modal("show");
+      },
     });
   });
 });

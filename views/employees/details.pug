@@ -1,11 +1,11 @@
-#exampleModal.modal.fade(data-bs-backdrop="static" data-bs-keyboard="false" tabindex='-1' aria-labelledby='exampleModalLabel' aria-hidden='true')
+#detailsModal.modal.fade(data-bs-backdrop="static" data-bs-keyboard="false" tabindex='-1' aria-labelledby='detailsModalLabel' aria-hidden='true')
   .modal-dialog.modal-dialog-centered
     .modal-content
       .modal-header
-        h1#exampleModalLabel.modal-title.fs-5=modalTitle
+        h1#detailsModalLabel.modal-title.fs-5 Add New Employee
         button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
       .modal-body
-        form#addEmployee.row.g-3
+        form#employeeDetails.row.g-3
           .col-md-6
             label.form-label(for='name') Name
             input#name.form-control(type='text')
@@ -18,10 +18,9 @@
           .col-md-6
             label.form-label(for='designation') Designation 
             select#designation.form-select
-              option(selected='') Choose...
-              option(value='manager') Manager
-              option(value='developer') Developer
-              option(value='designer') Designer
+              option(selected='' disabled) Choose...
+              each designation in designations
+                option.text-capitalize(value=designation)= designation
       .modal-footer
         button.btn.btn-secondary(type='button' data-bs-dismiss='modal') Close
-        button.btn.btn-primary(type='submit' form='addEmployee') Save
+        button.btn.btn-primary(type='submit' form='employeeDetails') Save
