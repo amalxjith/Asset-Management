@@ -4,22 +4,43 @@ block content
   h3= "Asset Categories"
 
   .d-flex.justify-content-end.align-items-center.mb-3
-    button.btn.btn-primary(type='button' id='addAssetBtn' title='Add Asset' data-bs-toggle="modal" data-bs-target="#exampleModal") 
+    button.btn.btn-primary(type='button' id='addCategoryBtn' title='Add Category' data-bs-toggle="modal" data-bs-target="#categoryModal") 
       i.bi.bi-plus-circle-fill.me-1
 
-  table#assetStockTable.table.text-center
-    thead
-      tr
-        th Category
-        th Status
-    tbody
-      each category in data
+  .mx-auto(style='max-width: 600px;')
+    table#assetStockTable.table.table-striped.table-bordered.text-center
+      thead
         tr
-          td= category.name
-          td= category.status
-      else
-        tr
-          td(colspan="5") No data found.
+          th Category
+          th Status
+      tbody
+        each category in data
+          tr
+            td= category.category_name
+            td
+              if category.status === 'active'
+                span.badge.rounded-pill.text-bg-success Active
+              else
+                span.badge.rounded-pill.text-bg-danger Inactive
+        else
+          tr
+            td(colspan="2") No data found.
+
+  #categoryModal.modal.fade(data-bs-backdrop="static" data-bs-keyboard="false" tabindex='-1' aria-labelledby='categoryModalLabel' aria-hidden='true')
+    .modal-dialog.modal-dialog-centered
+      .modal-content
+        .modal-header
+          h1#categoryModalLabel.modal-title.fs-5 Add New Category
+          button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+        .modal-body
+          form#categoryDetails.row.g-3
+            .col-md-12
+              label.form-label(for='categoryName') Category Name
+              input#categoryName.form-control(type='text' name='category_name' placeholder='Enter category name')
+              .invalid-feedback
+        .modal-footer
+          button.btn.btn-secondary(type='button' data-bs-dismiss='modal') Close
+          button.btn.btn-primary(type='submit' form='categoryDetails') Save
 
 block scripts
   script(src="/js/assets.js")

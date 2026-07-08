@@ -83,6 +83,8 @@ class EmployeeService {
   }
 
   async searchEmployees(search) {
+    console.log(search,'search');
+
     const employees = await Employee.findAll({
       where: {
         [Op.or]: [

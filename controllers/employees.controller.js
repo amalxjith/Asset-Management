@@ -44,7 +44,7 @@ exports.getEmployeeDetails = async (req, res, next) => {
   }
 };
 
-exports.searchEmployees = async (req, res) => {
+exports.searchEmployees = async (req, res, next) => {
   try {
     const search = req.query.search || "";
     const employees = await employeeService.searchEmployees(search);

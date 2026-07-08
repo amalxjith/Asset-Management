@@ -8,16 +8,26 @@ block content
             input.form-control(type='text' id='searchInput' placeholder='Search assets...')
             button.btn.btn-primary(type='button' id='searchBtn')
               i.bi.bi-search
-        button.btn.btn-primary(type='button' id='addAssetBtn' title='Add Asset' data-bs-toggle="modal" data-bs-target="#exampleModal") 
+        .col-md-4
+            select#assetTypeFilter.form-select
+              option(value='' selected='') Filter By Asset Type
+              each category in categories
+                option.text-capitalize(value=category.id)= category.category_name
+        button.btn.btn-primary(type='button' id='addAssetBtn' title='Add Asset' data-bs-toggle="modal" data-bs-target="#assetModal") 
           i.bi.bi-plus-circle-fill.me-1
-    table#example.table
+    table#assetTable.table.table-striped.table-bordered.text-center
       thead
         tr
-          th Name
-          th Email
-          th Department
-          th Designation
+          th Asset Name
+          th Serial Number
+          th Type
+          th Issued Employee
+          th Model
+          th Branch
+          th Price
+          th Actions
+      tbody
 
-    include ../employees/add
+    include ../assets/asset_details
 block scripts
-  script(src="/js/employee.js")
+  script(src="/js/assets.js")

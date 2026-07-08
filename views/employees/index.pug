@@ -21,23 +21,6 @@ block content
           th Status
           th Action
       tbody
-        each employee in employees
-          tr
-            td.text-capitalize= employee.name
-            td= employee.email
-            td.text-uppercase= employee.employee_code
-            td.text-capitalize= employee.designation
-            td.text-capitalize.text-center
-              if employee.status === 'active'
-                span.badge.rounded-pill.text-bg-success Active
-              else
-                span.badge.rounded-pill.text-bg-danger Inactive
-            td
-              button.btn.btn-sm.btn-outline-secondary.me-1.edit-employee-btn(type='button' title='Edit Employee' data-id=employee.id)
-                i.bi.bi-pencil-fill
-        else
-          tr
-            td(colspan="5") No data found.
 
     include ../employees/details
 block scripts

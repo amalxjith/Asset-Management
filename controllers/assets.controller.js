@@ -1,46 +1,90 @@
 const e = require("express");
+const assetsService = require("../services/assets.service");
+const logger = require("../config/logger");
+const constants = require("../helpers/constants");
 
 exports.getAssetsData = async (req, res) => {
-    res.render('assets/assets', {title:'Assets'});
-}
+  const assets = await assetsService.getAll();
+  const categories = await assetsService.getActiveCategories();
+  console.log(assets,'assets');
+  const data = {
+    title: "Assets",
+    assets,
+    categories,
+    branches: constants.BRANCHES,
+  };
+  res.render("assets/assets", data);
+};
 
-exports.getAssetsData = async (req, res) => {
-    let dummyAssets = [
-        { id: 1, name: 'Laptop', category: 'Electronics', quantity: 10 },
-        { id: 2, name: 'Desk', category: 'Furniture', quantity: 5 },
-        { id: 3, name: 'Chair', category: 'Furniture', quantity: 8 }
-    ];
+exports.saveAsset = async (req, res) => {
+  try {
+    const assetData = req.body;
 
-    if(req.query.search) {
-        const searchTerm = req.query.search.toLowerCase();
-        dummyAssets = dummyAssets.filter(asset => 
-            asset.name.toLowerCase().includes(searchTerm) ||
-            asset.category.toLowerCase().includes(searchTerm)
-        );
+    if (assetData.id) {
+      await assetsService.updateAsset(assetData);
+      res.json({ message: "Employee updated successfully" });
+      return;
     }
 
-    res.json({ data: dummyAssets });
-}
+    await assetsService.createAsset(assetData);
+    res.json({ message: "Employee added successfully" });
+
+  } catch (error) {
+
+    logger.error("Error adding asset:", error);
+    
+    if (error.field) {
+      return res
+        .status(error.statusCode)
+        .json({ errors: [{ field: error.field, message: error.message }] });
+    }
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
 
 exports.getAssetStock = async (req, res) => {
-    let dummyAssets = [
-        { id: 1, name: 'Laptop', Branch:'Bengaluru', category: 'Electronics', quantity: 10, value: 10000 },
-        { id: 2, name: 'Desk', Branch:'Hyderabad', category: 'Furniture', quantity: 5, value: 5000 },
-        { id: 3, name: 'Chair', Branch:'Bengaluru', category: 'Furniture', quantity: 8, value: 8000 },
-        { id: 4, name: 'Smartphone', Branch:'Chennai', category: 'Electronics', quantity: 7, value: 7000 },
-        { id: 5, name: 'Bookshelf', Branch:'Chennai', category: 'Furniture', quantity: 3, value: 3000 },
-        { id: 6, name: 'Monitor', Branch:'Bengaluru', category: 'Electronics', quantity: 6, value: 6000 }
-    ];
-
-    res.render('assets/stock', { data: dummyAssets });
-}
+  res.render("assets/stock", { data: [] });
+};
 
 exports.getAssetCategories = async (req, res) => {
-    let dummyCategories = [
-        { id: 1, name: 'Electronics', status: 'Active' },
-        { id: 2, name: 'Furniture', status: 'Active' },
-        { id: 3, name: 'Stationery', status: 'Active' }
-    ];
+  const categories = await assetsService.getAllCategories();
 
-    res.render('assets/categories', { data: dummyCategories });
-}
+  res.render("assets/categories", { data: categories });
+};
+
+exports.saveCategory = async (req, res) => {
+  try {
+    const categoryData = {
+      category_name: req.body.category_name,
+    };
+    const newCategory = await assetsService.createCategory(categoryData);
+    res.json({ success: true, data: newCategory });
+  } catch (error) {
+    logger.error("Error adding category:", error);
+    if (error.field) {
+      return res
+        .status(error.statusCode)
+        .json({ errors: [{ field: error.field, message: error.message }] });
+    }
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+exports.getAssetDetails = async (req, res, next) => {
+  try {
+    const asset = await assetsService.getById(req.params.id);
+    res.json(asset);
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.searchAssets = async (req, res, next) => {
+  try {
+    const search = req.query;
+    const assets = await assetsService.searchAssets(search);
+    res.json(assets);
+  } catch (error) {
+    next(error);
+  }
+};

@@ -14,7 +14,15 @@ const DESIGNATIONS = [
     "business analyst",
 ];
 
+const ASSET_STATUS = [
+    "available",
+    "assigned",
+    "in repair",
+    "scrapped",
+]
+
 module.exports = {
     BRANCHES,
-    DESIGNATIONS
-};
+    DESIGNATIONS,
+    ASSET_STATUS
+}
