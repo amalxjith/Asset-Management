@@ -18,7 +18,10 @@ class EmployeeService {
 
     const emailExists = await Employee.findOne({ where: { email } });
     if (emailExists) {
-      throw new Error("Email already exists");
+      const err = new Error("Email already exists");
+      err.statusCode = 400;
+      err.field = "email";
+      throw err;
     }
 
     return await Employee.create({
@@ -64,7 +67,10 @@ class EmployeeService {
     });
 
     if (existingEmployee) {
-      throw new Error("Email already in use by another employee");
+      const err = new Error("Email already exists");
+      err.statusCode = 400;
+      err.field = "email";
+      throw err;
     }
 
     await employee.update({

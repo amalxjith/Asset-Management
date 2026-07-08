@@ -67,12 +67,18 @@ $(document).ready(function () {
       contentType: "application/json",
       data: JSON.stringify(formData),
       success: function (response) {
+        clearValidationErrors();
         $("#exampleModal").modal("hide");
         $("#employeeDetails")[0].reset();
         location.reload();
       },
       error: function (xhr) {
-        console.error("Error:", xhr.responseJSON);
+        clearValidationErrors();
+        if (xhr.responseJSON && xhr.responseJSON.errors) {
+          showValidationErrors(xhr.responseJSON.errors);
+        } else {
+          console.error("Error:", xhr.responseJSON);
+        }
       },
     });
   });
@@ -95,4 +101,26 @@ $(document).ready(function () {
       },
     });
   });
+
+  $("#detailsModal").on("hidden.bs.modal", function () {
+    $("#employeeDetails")[0].reset();
+    clearValidationErrors(); 
+    $("#employeeDetails").removeData("editing-id"); 
+    $("#detailsModalLabel").text("Add New Employee");
+  });
 });
+
+function showValidationErrors(errors) {
+  clearValidationErrors();
+
+  errors.forEach(function (err) {
+    const field = $(`#${err.field}, [name="${err.field}"]`);
+    field.addClass("is-invalid");
+    field.siblings(".invalid-feedback").text(err.message);
+  });
+}
+
+function clearValidationErrors() {
+  $(".is-invalid").removeClass("is-invalid");
+  $(".invalid-feedback").text("");
+}

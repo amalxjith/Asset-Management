@@ -9,18 +9,22 @@
           .col-md-6
             label.form-label(for='name') Name
             input#name.form-control(type='text')
+            .invalid-feedback
           .col-md-6
             label.form-label(for='email') Email
             input#email.form-control(type='email')
+            .invalid-feedback
           .col-md-6
             label.form-label(for='employeeId') Employee ID
             input#employeeId.form-control(type='text')
+            .invalid-feedback
           .col-md-6
             label.form-label(for='designation') Designation 
             select#designation.form-select
               option(selected='' disabled) Choose...
               each designation in designations
                 option.text-capitalize(value=designation)= designation
+            .invalid-feedback
       .modal-footer
         button.btn.btn-secondary(type='button' data-bs-dismiss='modal') Close
         button.btn.btn-primary(type='submit' form='employeeDetails') Save
