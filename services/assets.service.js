@@ -1,5 +1,10 @@
-const { AssetCategory, Asset } = require("../models");
+const { AssetCategory, AssetHistory, Asset, Employee } = require("../models");
 const { Op } = require("sequelize");
+const STATUS_MAP = {
+  issued: "issued",
+  returned: "available",
+  scrapped: "scrapped",
+};
 
 class AssetService {
   async getAll() {
@@ -175,24 +180,57 @@ class AssetService {
 
     const assets = await Asset.findAll({
       where: whereClause,
-      attributes: {
-        exclude: ["createdAt", "updatedAt"],
-      },
+      attributes: { exclude: ["createdAt", "updatedAt"] },
       include: [
-        {
-          model: AssetCategory,
-          as: "category",
-          attributes: ["category_name"],
-        },
+        { model: AssetCategory, as: "category", attributes: ["category_name"] },
       ],
       raw: true,
       nest: true,
     });
 
-    return assets.map(({ category, ...rest }) => ({
-      ...rest,
-      category_name: category.category_name,
-    }));
+    const assetIds = assets.map((a) => a.id);
+    // Step 2: get ALL history for these assets, ordered so latest comes first per asset
+    const historyRows = await AssetHistory.findAll({
+      where: { asset_id: assetIds },
+      include: [{ model: Employee, as: "employee", attributes: ["id","name"] }],
+      order: [["createdAt", "DESC"]],
+      raw: true,
+      nest: true,
+    });
+
+    // Step 3: reduce to only the LATEST event per asset (first one encountered per asset_id, since sorted DESC)
+    const latestEventMap = {};
+    historyRows.forEach((row) => {
+      if (!latestEventMap[row.asset_id]) {
+        latestEventMap[row.asset_id] = row; // first time we see this asset_id = latest event, due to DESC order
+      }
+    });
+
+    // Step 4: build issued_employee_name only if latest event is 'issue'
+    return assets.map(({ category, ...rest }) => {
+      const latest = latestEventMap[rest.id];
+
+      let latestStatus = "available";
+      let issuedEmployeeName = null;
+      let issuedEmployeeId = null;
+
+      if (latest) {
+        latestStatus = STATUS_MAP[latest.event_type] || "available";
+
+        if (latest.event_type === "issued") {
+          issuedEmployeeName = latest.employee?.name || null;
+          issuedEmployeeId = latest.employee?.id || null;
+        }
+      }
+
+      return {
+        ...rest,
+        category_name: category.category_name,
+        current_status: latestStatus,
+        issued_employee_name: issuedEmployeeName,
+        issued_employee_id: issuedEmployeeId,
+      };
+    });
   }
 }
 

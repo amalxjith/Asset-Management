@@ -39,3 +39,49 @@
       .modal-footer
         button.btn.btn-secondary(type='button' data-bs-dismiss='modal') Close
         button.btn.btn-primary(type='submit' form='assetDetails') Save
+
+
+#manageAssetModal.modal.fade(data-bs-backdrop="static" data-bs-keyboard="false" tabindex='-1' aria-labelledby='manageAssetModalLabel' aria-hidden='true')
+  .modal-dialog.modal-lg.modal-dialog-centered
+    .modal-content
+      .modal-header
+        h1#manageAssetModalLabel.modal-title.fs-5 Issue Asset to Employee
+        button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+
+      .modal-body
+        form#manageAsset.row.g-4
+
+          .col-md-6
+            small.text-secondary Asset Name
+            h6#issue_asset_name.text-primary.mb-0.text-capitalize
+
+          .col-md-6
+            small.text-secondary Serial Number
+            h6#issue_serial_number.text-primary.mb-0.text-capitalize
+
+          .col-md-6
+            small.text-secondary Category
+            h6#issue_category.text-primary.mb-0.text-capitalize
+
+          .col-md-6
+            small.text-secondary Model
+            h6#issue_model.text-primary.mb-0.text-capitalize
+          hr
+          .col-12.mt-0.issueToEmployee.d-none
+            label.form-label.text-secondary Issue To
+            select#issue_employee.form-select(name="employee_id")
+              option(value="" selected disabled) Select Employee
+              each employee in employees
+                option.text-capitalize(value=employee.id)= employee.name
+            .invalid-feedback Please select an employee.
+          .row.mt-0.returnFromEmployee.d-none
+            .col-md-4
+              label.form-label.text-secondary Issued To
+              input.form-control.issued-employee.text-capitalize(type='text' disabled)
+            .col-md-8
+              label.form-label.text-secondary Remark
+              input.form-control.return-remark(type='text')
+
+      .modal-footer
+        button.btn.btn-secondary(type='button' data-bs-dismiss='modal') Close
+        button.btn.btn-primary.issue-submit-btn(type='submit' form='manageAsset') Issue Asset

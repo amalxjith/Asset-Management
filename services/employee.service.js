@@ -100,6 +100,20 @@ class EmployeeService {
     });
     return employees;
   }
+
+  async getActiveEmployees() {
+    const employees = await Employee.findAll({
+      where: {
+        status: "active",
+      },
+      attributes: {
+        exclude: ["created_at", "updated_at"],
+      },
+      order: [["id", "DESC"]],
+      raw: true,
+    });
+    return employees;
+  }
 }
 
 module.exports = new EmployeeService();

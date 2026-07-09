@@ -1,16 +1,19 @@
 const e = require("express");
 const assetsService = require("../services/assets.service");
+const assetHistoryService = require("../services/asset_history.service");
 const logger = require("../config/logger");
 const constants = require("../helpers/constants");
+const employeeService = require("../services/employee.service");
 
 exports.getAssetsData = async (req, res) => {
   const assets = await assetsService.getAll();
   const categories = await assetsService.getActiveCategories();
-  console.log(assets,'assets');
+  const employees = await employeeService.getActiveEmployees();
   const data = {
     title: "Assets",
     assets,
     categories,
+    employees,
     branches: constants.BRANCHES,
   };
   res.render("assets/assets", data);
@@ -22,13 +25,20 @@ exports.saveAsset = async (req, res) => {
 
     if (assetData.id) {
       await assetsService.updateAsset(assetData);
-      res.json({ message: "Employee updated successfully" });
+      res.json({ message: "Asset updated successfully" });
       return;
     }
 
-    await assetsService.createAsset(assetData);
-    res.json({ message: "Employee added successfully" });
+    let asset = await assetsService.createAsset(assetData);
+    asset = asset.toJSON()
 
+    const history = {
+      asset_id:asset.id,
+      event_type:'purchased'
+    }
+    await assetHistoryService.addToHistory(history);
+    res.json({ message: "Asset added successfully" });
+    
   } catch (error) {
 
     logger.error("Error adding asset:", error);
@@ -83,6 +93,7 @@ exports.searchAssets = async (req, res, next) => {
   try {
     const search = req.query;
     const assets = await assetsService.searchAssets(search);
+    console.log(assets,'assetssssss');
     res.json(assets);
   } catch (error) {
     next(error);
