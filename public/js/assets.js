@@ -223,7 +223,7 @@ $(document).ready(function () {
 
   $(document).on("click", ".return-asset-btn", function () {
     const rowData = table.row($(this).closest("tr")).data();
-    $("#issue_employee").val($(this).data('employee-id'));
+    $("#issue_employee").val($(this).data("employee-id"));
     setModal(rowData, "returned");
   });
 
@@ -241,10 +241,9 @@ $(document).ready(function () {
       event_type: $("#manageAsset").data("event_type"),
     };
 
-    if ($("#manageAsset").data('event_type') == "returned") {
+    if ($("#manageAsset").data("event_type") == "returned") {
       formData.remark = $(".return-remark").val();
     }
-
 
     $.ajax({
       url: "/asset-history/manageAsset",
@@ -267,6 +266,50 @@ $(document).ready(function () {
       },
     });
   });
+
+  const stockTable = new DataTable("#assetStockTable", {
+    searching: false,
+
+    ajax: {
+      url: "/assets/getStockData",
+      dataSrc: "stock",
+    },
+
+    columns: [
+      {
+        data: "branch",
+      },
+      {
+        data: "total_assets",
+      },
+      {
+        data: "total_value",
+        render: function (data) {
+          return `₹${Number(data).toLocaleString("en-IN")}`;
+        },
+      },
+    ],
+    layout: {
+      topStart: null,
+      topEnd: null,
+      bottomStart: "pageLength",
+      bottomEnd: "paging",
+    },
+
+    ajax: {
+      url: "/assets/getStockData",
+
+      dataSrc: function (response) {
+        $("#totalAssets").text(response.totalAssets);
+
+        $("#totalValue").text(
+          `₹${Number(response.totalValue).toLocaleString("en-IN")}`,
+        );
+
+        return response.stock;
+      },
+    },
+  });
 });
 
 function setModal(rowData, type) {
@@ -281,7 +324,7 @@ function setModal(rowData, type) {
   if (type == "returned") {
     $(".returnFromEmployee").removeClass("d-none");
     $(".issued-employee").val(rowData.issued_employee_name);
-    $("#issue_employee").val()
+    $("#issue_employee").val();
     $(".issue-submit-btn").text("Continue to Return");
     $("#manageAssetModalLabel").text("Return asset from employee");
   }

@@ -1,5 +1,5 @@
 const { AssetCategory, AssetHistory, Asset, Employee } = require("../models");
-const { Op } = require("sequelize");
+const { Op, fn, col } = require("sequelize");
 const STATUS_MAP = {
   issued: "issued",
   returned: "available",
@@ -192,7 +192,9 @@ class AssetService {
     // Step 2: get ALL history for these assets, ordered so latest comes first per asset
     const historyRows = await AssetHistory.findAll({
       where: { asset_id: assetIds },
-      include: [{ model: Employee, as: "employee", attributes: ["id","name"] }],
+      include: [
+        { model: Employee, as: "employee", attributes: ["id", "name"] },
+      ],
       order: [["createdAt", "DESC"]],
       raw: true,
       nest: true,
@@ -231,6 +233,40 @@ class AssetService {
         issued_employee_id: issuedEmployeeId,
       };
     });
+  }
+
+  async getStock() {
+    const stock = await Asset.findAll({
+      attributes: [
+        "branch",
+        [fn("COUNT", col("id")), "total_assets"],
+        [fn("SUM", col("asset_price")), "total_value"],
+      ],
+
+      where: {
+        status: "available",
+      },
+
+      group: ["branch"],
+      order: [["branch", "ASC"]],
+      raw: true,
+    });
+
+    const totalAssets = stock.reduce(
+      (total, item) => total + Number(item.total_assets),
+      0,
+    );
+
+    const totalValue = stock.reduce(
+      (total, item) => total + Number(item.total_value),
+      0,
+    );
+
+    return {
+      stock,
+      totalAssets,
+      totalValue,
+    };
   }
 }
 

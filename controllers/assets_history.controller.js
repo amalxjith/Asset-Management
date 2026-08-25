@@ -1,17 +1,17 @@
-const e = require("express");
-const assetsService = require("../services/assets.service");
 const assetHistoryService = require("../services/asset_history.service");
 const logger = require("../config/logger");
-const constants = require("../helpers/constants");
-const employeeService = require("../services/employee.service");
 
 exports.getAssetHistory = async (req, res) => {
-  const assetsHistory = await assetHistoryService.getAll();
+  res.render("assetsHistory/assets");
+};
+exports.searchHistory = async (req, res) => {
+  const {search} = req.query;
+  const assetsHistory = await assetHistoryService.getAll(search);
   const data = {
     title: "Assets",
     assetsHistory
   };
-  res.render("assetsHistory/assets", data);
+  res.json(data);
 };
 
 exports.manageAsset = async (req, res) => {

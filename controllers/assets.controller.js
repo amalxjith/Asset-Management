@@ -52,8 +52,14 @@ exports.saveAsset = async (req, res) => {
   }
 };
 
-exports.getAssetStock = async (req, res) => {
-  res.render("assets/stock", { data: [] });
+
+exports.getStock = async (req, res) => {
+  res.render("assets/stock");
+};
+
+exports.getStockData = async (req, res) => {
+  const stock = await assetsService.getStock();
+  res.json(stock);
 };
 
 exports.getAssetCategories = async (req, res) => {

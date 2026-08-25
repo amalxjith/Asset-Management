@@ -9,7 +9,8 @@ const {
 
 router.get('/', assetsController.getAssetsData);
 router.post('/saveAsset', saveAssetsRules, validate, assetsController.saveAsset);
-router.get('/stock', assetsController.getAssetStock);
+router.get('/stock', assetsController.getStock);
+router.get('/getStockData', assetsController.getStockData);
 router.get('/categories', assetsController.getAssetCategories);
 router.post('/saveCategory', saveCategoryRules, validate, assetsController.saveCategory);
 router.get("/getAssetDetails/:id", assetsController.getAssetDetails);

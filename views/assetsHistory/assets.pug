@@ -9,24 +9,14 @@ block content
       button.btn.btn-primary(type='button' id='searchBtn')
         i.bi.bi-search
 
-  table#assetHistoryTable.table.text-center
+  table#assetHistoryTable.table.table-striped.table-bordered.text-center.text-capitalize
     thead
       tr
         th Asset
         th Serial Number
         th Type
-        th Current Status
-    tbody
-      each asset in data
-        tr
-          td= asset.name
-          td= asset.category
-          td= asset.Branch
-          td= asset.quantity
-          td= asset.value
-      else
-        tr
-          td(colspan="5") No data found.
+        th Event
+        th Remark
 
 block scripts
-  script(src="/js/assets.js")
+  script(src="/js/asset_history.js")
