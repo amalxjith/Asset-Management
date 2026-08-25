@@ -93,7 +93,6 @@ exports.searchAssets = async (req, res, next) => {
   try {
     const search = req.query;
     const assets = await assetsService.searchAssets(search);
-    console.log(assets,'assetssssss');
     res.json(assets);
   } catch (error) {
     next(error);

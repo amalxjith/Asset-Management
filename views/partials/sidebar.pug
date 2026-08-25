@@ -18,6 +18,11 @@ nav.sidebar.bg-dark
         ) Asset Category
       li.list-group-item.bg-dark.border-secondary.p-0
         a.nav-link.px-3.py-2.d-block(
+          href="/asset-history"
+          class= currentPath === '/assets/categories' ? 'text-white active' : 'text-secondary'
+        ) Asset History
+      li.list-group-item.bg-dark.border-secondary.p-0
+        a.nav-link.px-3.py-2.d-block(
           href="/employees"
           class= currentPath === '/employees' ? 'text-white active' : 'text-secondary'
         ) Employee Management

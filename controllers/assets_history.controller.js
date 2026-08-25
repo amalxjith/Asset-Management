@@ -11,7 +11,7 @@ exports.getAssetHistory = async (req, res) => {
     title: "Assets",
     assetsHistory
   };
-  res.render("assets/assets", data);
+  res.render("assetsHistory/assets", data);
 };
 
 exports.manageAsset = async (req, res) => {
@@ -34,4 +34,3 @@ exports.manageAsset = async (req, res) => {
     res.status(500).json({ success: false, message: error.message });
   }
 };
-
