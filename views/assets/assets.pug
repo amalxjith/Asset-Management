@@ -15,7 +15,7 @@ block content
                 option.text-capitalize(value=category.id)= category.category_name
         button.btn.btn-primary(type='button' id='addAssetBtn' title='Add Asset' data-bs-toggle="modal" data-bs-target="#assetModal") 
           i.bi.bi-plus-circle-fill.me-1
-    table#assetTable.table.table-striped.table-bordered.text-center
+    table#assetTable.table.table-striped.table-bordered.text-center.text-capitalize
       thead
         tr
           th Asset Name

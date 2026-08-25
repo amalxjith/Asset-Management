@@ -8,7 +8,12 @@ $(document).ready(function () {
     },
     columns: [
       { data: "name" },
-      { data: "email" },
+      {
+        data: "email",
+        render: function (data) {
+          return `<span class="text-lowercase">${data}</span>`;
+        },
+      },
       { data: "employee_code" },
       { data: "designation" },
       {
