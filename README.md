@@ -16,6 +16,8 @@ The Asset Management System provides a centralized way to manage:
 
 The system is designed to help track assets assigned to employees and understand how company assets are being utilized throughout their lifecycle.
 
+---
+
 ## Features
 
 ### Employee Master
@@ -138,6 +140,70 @@ This makes it possible to understand an asset's utilization from purchase throug
 
 ---
 
+## Screenshots
+
+### Asset Management
+
+Main asset management screen for viewing and managing company assets.
+
+![Asset Management](screenshots/asset-management.png)
+
+### Asset List
+
+Asset list showing asset information including category, serial number, branch, status, and search functionality.
+
+![Asset List](screenshots/asset-list.png)
+
+### Add Asset
+
+Form for adding a new asset to the asset management system.
+
+![Add Asset](screenshots/asset-create.png)
+
+### Asset Stock
+
+Stock overview showing available assets grouped by branch along with total stock value.
+
+![Asset Stock](screenshots/asset-stock.png)
+
+### Asset History
+
+Asset history screen showing the lifecycle of assets, including purchase, issue, return, and scrap events.
+
+![Asset History](screenshots/asset-history.png)
+
+### Issue Asset
+
+Screen for issuing an available asset to an employee.
+
+![Issue Asset](screenshots/asset-issue.png)
+
+### Return Asset
+
+Screen for returning an assigned asset from an employee and capturing the reason for return.
+
+![Return Asset](screenshots/asset-return.png)
+
+### Scrap Asset
+
+Screen for marking an obsolete asset as scrapped.
+
+![Scrap Asset](screenshots/asset-scrap.png)
+
+### Employee Management
+
+Employee management screen for viewing, searching, and managing employees.
+
+![Employee Management](screenshots/employee-list.png)
+
+### Add Employee
+
+Form for adding a new employee with employee details, designation, and status.
+
+![Add Employee](screenshots/employee-add.png)
+
+---
+
 ## Technology Stack
 
 | Technology        | Purpose                        |
@@ -157,9 +223,11 @@ This makes it possible to understand an asset's utilization from purchase throug
 | CORS              | Cross-origin resource handling |
 | Nodemon           | Development server             |
 
+---
+
 ## Architecture
 
-The application follows a layered structure:
+The application follows a layered architecture:
 
 ```text
 Browser
@@ -225,10 +293,10 @@ asset-management/
 │   └── validate.js
 │
 ├── migrations/
-│   ├── create-employees.js
-│   ├── create-asset_categories.js
-│   ├── create-asset.js
-│   └── create-asset-history.js
+│   ├── 20260707145646-create-employees.js
+│   ├── 20260708030759-create-asset_categories.js
+│   ├── 20260708040218-create-asset.js
+│   └── 20260708142321-create-asset-history.js
 │
 ├── models/
 │   ├── asset.js
@@ -252,7 +320,7 @@ asset-management/
 │   └── employees.js
 │
 ├── seeders/
-│   └── seed-asset-management.js
+│   └── 20260825174850-seed-asset-management.js
 │
 ├── services/
 │   ├── assets.service.js
@@ -282,6 +350,18 @@ asset-management/
 │   │   └── sidebar.pug
 │   │
 │   └── layout.pug
+│
+├── screenshots/
+│   ├── asset-management.png
+│   ├── asset-list.png
+│   ├── asset-add.png
+│   ├── asset-stock.png
+│   ├── asset-history.png
+│   ├── issue-asset.png
+│   ├── return-asset.png
+│   ├── scrap-asset.png
+│   ├── employee-management.png
+│   └── employee-add.png
 │
 ├── app.js
 ├── server.js
@@ -459,7 +539,7 @@ It is used for displaying and working with:
 * Asset history
 * Stock information
 
-The application uses AJAX-based data loading for relevant tables and supports server-side search endpoints where required.
+The application uses AJAX-based data loading for relevant tables and supports search endpoints where required.
 
 ---
 
@@ -560,19 +640,27 @@ Create a `.env` file in the project root.
 
 Configure the PostgreSQL/database connection values required by the application.
 
+Example:
+
+```env
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=asset_management
+DB_USER=postgres
+DB_PASSWORD=your_password
+```
+
 > Do not commit your `.env` file to GitHub.
 
 ### 4. Create the PostgreSQL database
 
-Create a PostgreSQL database for the application.
-
-For example:
+Create a PostgreSQL database for the application:
 
 ```sql
 CREATE DATABASE asset_management;
 ```
 
-Use the database configuration expected by your `config/config.js` and `.env` setup.
+Make sure the database configuration in `.env` matches the database configuration used by the application.
 
 ### 5. Run migrations
 
@@ -582,7 +670,7 @@ Create the database tables using Sequelize CLI:
 npx sequelize-cli db:migrate
 ```
 
-Check migration status with:
+Check migration status:
 
 ```bash
 npx sequelize-cli db:migrate:status
@@ -668,7 +756,7 @@ logs/
 
 ## Security and Middleware
 
-The application includes several middleware components:
+The application includes:
 
 * CORS
 * JSON request parsing
@@ -682,7 +770,7 @@ The application includes several middleware components:
 
 ## Configuration
 
-Database configuration is handled through the project's configuration files:
+Database and application configuration are handled through:
 
 ```text
 config/
@@ -744,13 +832,13 @@ The original task specifies Node.js/Express, PostgreSQL, Sequelize ORM, Jade for
 
 ## License
 
-This project is currently marked as:
+This project is currently licensed under:
 
 ```text
 ISC
 ```
 
-in `package.json`.
+as specified in `package.json`.
 
 ---
 
@@ -759,4 +847,3 @@ in `package.json`.
 **Amal Jith**
 
 Built as a full-stack Asset Management System using Node.js, Express, PostgreSQL, Sequelize, Pug, Bootstrap, and DataTables.
-
